@@ -11,14 +11,17 @@ def valid_anagram_hashing(s: str, t: str) -> bool:
         return False
 
     hashMapS, hashMapT = {}, {}
-    for char in s:
-        hashMapS[char] = 1 + hashMapS.get(char, 0)
-        hashMapT[char] = 1 + hashMapT.get(char, 0)
+    for i in range(len(s)):
+        hashMapS[s[i]] = 1 + hashMapS.get(s[i], 0)
+        hashMapT[t[i]] = 1 + hashMapT.get(t[i], 0)
 
-    print(f"hashMaps : {hashMapS}")
+    
+    print(f"hashMapS : {hashMapS}")
+    print(f"hashMapT : {hashMapT}")
 
     for key in hashMapS :
-        if hashMapS[key] != hashMapT[key]:
+        print("key : ",key)
+        if hashMapS[key] != hashMapT.get(key, 0):
             return False
 
     return True
@@ -32,8 +35,8 @@ def  valid_anagram_counter(s: str, t: str) -> bool:
 
 
 if __name__ == "__main__":
-    str1 = "carrace"
-    str2 = "racecar"
+    str1 = "jar"
+    str2 = "jam"
     print(valid_anagram_hashing(str1, str2))
     print(valid_anagram_sorting(str1, str2))
     print(valid_anagram_counter(str1, str2))
