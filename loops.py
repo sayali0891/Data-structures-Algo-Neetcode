@@ -8,13 +8,27 @@ for i in range(len(items)):
 for item in items:
     print(item)
 
-for i, item in enumerate(items):
-    print(i, item)
+for index, item in enumerate(items):
+    print(index, item)
 
 # By adding start=1, the 'index' variable begins at 1 instead of 0
 for index, item in enumerate(items, start=1):
     print(f"Items {index}: {item}")          # Displays all 3 items only index is displayed at 1. 
 #The loop still safely visits every single item in the list from the beginning, but your print statement looks natural to a human reader.
+
+# For reverse traversal :
+# (Note: Change range(len(items), 0, -1) to range(len(items) - 1, -1, -1) if you want 0-based indexing.) 
+items = ["apple", "banana", "cherry"]
+
+for index, item in zip(range(len(items), 0, -1), reversed(items)):
+    print(f"Item {index}: {item}")
+"""
+Output : 
+Item 3: cherry
+Item 2: banana
+Item 1: apple
+
+"""
 
 
 names = ["Alice", "Bob", "Charlie"]
